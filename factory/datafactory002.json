@@ -1,0 +1,16 @@
+{
+	"name": "datafactory002",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "587070e1-b9fd-44f9-9d6d-f06f20c3e563",
+		"tenantId": "6ce3fdf4-17f2-41a0-b1b9-ede822790b22"
+	}
+}

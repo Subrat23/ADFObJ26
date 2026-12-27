@@ -1,0 +1,20 @@
+{
+	"name": "powerquery1",
+	"properties": {
+		"type": "WranglingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"name": "DS_data_Source",
+					"script": "source(allowSchemaDrift: true,\n\tvalidateSchema: false,\n\tignoreNoFilesFound: false) ~> DS_data_Source",
+					"dataset": {
+						"referenceName": "DS_data_Source",
+						"type": "DatasetReference"
+					}
+				}
+			],
+			"script": "section Section1;\r\nshared DS_data_Source = let AdfDoc = AzureStorage.DataLakeContents(\"https://mystorageacc002.dfs.core.windows.net/dev/Data.csv\"),Csv = Csv.Document(AdfDoc, [Delimiter = \",\", Encoding = TextEncoding.Utf8, QuoteStyle = QuoteStyle.Csv]), PromotedHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]) in  PromotedHeaders;\r\nshared UserQuery = let Source = #\"DS_data_Source\",\r\n  #\"Changed column type\" = Table.TransformColumnTypes(Source, {{\"Empl_id\", Int64.Type}}),\r\n  #\"Filtered rows\" = Table.SelectRows(#\"Changed column type\", each [Empl_id] >1100) in #\"Filtered rows\";\r\n",
+			"documentLocale": "en-us"
+		}
+	}
+}
